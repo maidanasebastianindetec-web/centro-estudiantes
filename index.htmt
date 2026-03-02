@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portal del Centro de Estudiantes</title>
+
+<style>
+
+body{
+margin:0;
+font-family: Arial, sans-serif;
+background:#f4f6fb;
+}
+
+/* Pantalla inicial */
+
+.pantalla-inicio{
+background:#0b2a5b;
+color:white;
+height:100vh;
+display:flex;
+flex-direction:column;
+align-items:center;
+justify-content:center;
+text-align:center;
+padding:20px;
+}
+
+.sol{
+width:110px;
+margin-bottom:10px;
+}
+
+.linea{
+width:200px;
+height:2px;
+background:#d4af37;
+margin:15px auto;
+}
+
+.boton{
+background:#d4af37;
+color:black;
+padding:12px 20px;
+border:none;
+border-radius:10px;
+margin-top:20px;
+font-weight:bold;
+cursor:pointer;
+}
+
+/* Portal */
+
+header{
+background:#0b2a5b;
+color:white;
+padding:15px;
+text-align:center;
+font-size:22px;
+}
+
+.container{
+padding:20px;
+}
+
+.card{
+background:white;
+padding:15px;
+margin-top:15px;
+border-radius:12px;
+box-shadow:0 4px 10px rgba(0,0,0,0.08);
+}
+
+button{
+padding:10px 15px;
+border:none;
+border-radius:8px;
+background:#0b2a5b;
+color:white;
+cursor:pointer;
+margin-top:10px;
+}
+
+input, select, textarea{
+width:100%;
+padding:10px;
+margin-top:5px;
+border-radius:8px;
+border:1px solid #ccc;
+}
+
+.hidden{
+display:none;
+}
+
+.lista{
+margin-top:10px;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- PANTALLA INICIAL -->
+
+<div id="inicioPantalla" class="pantalla-inicio">
+
+<img src="https://upload.wikimedia.org/wikipedia/commons/9/9d/Sol_de_Mayo_Bandera_Argentina.png" class="sol">
+
+<h3>2026</h3>
+<h1>Centro de Estudiantes</h1>
+<p>E.E.S N° 34</p>
+
+<div class="linea"></div>
+
+<button class="boton" onclick="entrar()">Entrar al Portal</button>
+
+</div>
+
+<!-- PORTAL -->
+
+<div id="portal" class="hidden">
+
+<header>Portal del Centro de Estudiantes</header>
+
+<div class="container">
+
+<h2>Elegí una opción</h2>
+
+<button onclick="loginDelegados()">Centro / Delegados</button>
+<button onclick="abrirParticipar()">Participar</button>
+
+</div>
+
+</div>
+
+<!-- LOGIN -->
+
+<div id="login" class="container hidden">
+
+<h2>Acceso</h2>
+
+<input type="password" id="clave" placeholder="Contraseña">
+
+<button onclick="verificar()">Entrar</button>
+<button onclick="volver()">Volver</button>
+
+<p id="error" style="color:red;"></p>
+
+</div>
+
+<!-- PANEL CENTRO -->
+
+<div id="panelCentro" class="container hidden">
+
+<h2>Panel del Centro</h2>
+
+<button onclick="volver()">Volver</button>
+
+<!-- NOVEDADES -->
+
+<div class="card">
+
+<h3>Novedades</h3>
+
+<textarea id="novedadTexto" placeholder="Escribir novedad"></textarea>
+<button onclick="agregarNovedad()">Publicar</button>
+
+<div id="listaNovedades"></div>
+
+</div>
+
+<!-- REUNIONES -->
+
+<div class="card">
+
+<h3>Registrar reunión</h3>
+
+<input id="fechaReunion" type="date">
+
+<textarea id="temasReunion" placeholder="¿De qué se habló en la reunión?"></textarea>
+
+<button onclick="guardarReunion()">Guardar reunión</button>
+
+<div id="listaReuniones"></div>
+
+</div>
+
+<!-- ASISTENCIA -->
+
+<div class="card">
+
+<h3>Registrar asistencia</h3>
+
+<input id="nombreAsistencia" placeholder="Nombre">
+
+<select id="tipoPersona">
+<option>Delegado</option>
+<option>Equipo del Centro</option>
+</select>
+
+<select id="curso">
+
+<option>1°1 (Mañana)</option>
+<option>2°1 (Mañana)</option>
+<option>3°1 (Mañana)</option>
+<option>4°1 (Mañana)</option>
+<option>5°1 (Mañana)</option>
+<option>6°1 (Mañana)</option>
+
+<option>1°2 (Tarde)</option>
+<option>2°2 (Tarde)</option>
+<option>3°2 (Tarde)</option>
+<option>4°2 (Tarde)</option>
+<option>5°2 (Tarde)</option>
+<option>6°2 (Tarde)</option>
+
+</select>
+
+<button onclick="registrarAsistencia()">Registrar</button>
+
+<ul id="listaAsistencia" class="lista"></ul>
+
+</div>
+
+</div>
+
+<!-- PARTICIPAR -->
+
+<div id="participar" class="container hidden">
+
+<h2>Participar</h2>
+
+<button onclick="volver()">Volver</button>
+
+<div class="card">
+
+<h3>Enviar propuesta</h3>
+
+<input id="propuesta" placeholder="Escribí tu propuesta">
+
+<select id="cursoParticipar">
+
+<option>1°1 (Mañana)</option>
+<option>2°1 (Mañana)</option>
+<option>3°1 (Mañana)</option>
+<option>4°1 (Mañana)</option>
+<option>5°1 (Mañana)</option>
+<option>6°1 (Mañana)</option>
+
+<option>1°2 (Tarde)</option>
+<option>2°2 (Tarde)</option>
+<option>3°2 (Tarde)</option>
+<option>4°2 (Tarde)</option>
+<option>5°2 (Tarde)</option>
+<option>6°2 (Tarde)</option>
+
+</select>
+
+<button onclick="enviarPropuesta()">Enviar</button>
+
+<ul id="listaPropuestas"></ul>
+
+</div>
+
+</div>
+
+<script>
+
+const claveDelegados = "delegados2026";
+const claveCentro = "centro2026";
+
+function entrar(){
+document.getElementById("inicioPantalla").style.display="none";
+document.getElementById("portal").classList.remove("hidden");
+}
+
+function loginDelegados(){
+document.getElementById("portal").classList.add("hidden");
+document.getElementById("login").classList.remove("hidden");
+}
+
+function verificar(){
+let clave = document.getElementById("clave").value;
+
+if(clave === claveDelegados || clave === claveCentro){
+document.getElementById("login").classList.add("hidden");
+document.getElementById("panelCentro").classList.remove("hidden");
+}else{
+document.getElementById("error").innerText="Contraseña incorrecta";
+}
+}
+
+function abrirParticipar(){
+document.getElementById("portal").classList.add("hidden");
+document.getElementById("participar").classList.remove("hidden");
+}
+
+function volver(){
+location.reload();
+}
+
+function agregarNovedad(){
+let texto = document.getElementById("novedadTexto").value;
+if(texto==="") return;
+
+let div = document.createElement("div");
+div.className="card";
+div.innerText = texto;
+
+document.getElementById("listaNovedades").appendChild(div);
+document.getElementById("novedadTexto").value="";
+}
+
+function guardarReunion(){
+let fecha = document.getElementById("fechaReunion").value;
+let temas = document.getElementById("temasReunion").value;
+
+if(fecha === "" || temas === "") return;
+
+let div = document.createElement("div");
+div.className="card";
+div.innerHTML = "<b>Fecha:</b> " + fecha + "<br><b>Temas:</b> " + temas;
+
+document.getElementById("listaReuniones").appendChild(div);
+
+document.getElementById("temasReunion").value="";
+}
+
+function registrarAsistencia(){
+let nombre = document.getElementById("nombreAsistencia").value;
+let tipo = document.getElementById("tipoPersona").value;
+let curso = document.getElementById("curso").value;
+
+if(nombre==="") return;
+
+let li = document.createElement("li");
+li.innerText = nombre + " - " + tipo + " - " + curso;
+
+document.getElementById("listaAsistencia").appendChild(li);
+document.getElementById("nombreAsistencia").value="";
+}
+
+function enviarPropuesta(){
+let texto = document.getElementById("propuesta").value;
+let curso = document.getElementById("cursoParticipar").value;
+
+if(texto==="") return;
+
+let li = document.createElement("li");
+li.innerText = texto + " - " + curso;
+
+document.getElementById("listaPropuestas").appendChild(li);
+document.getElementById("propuesta").value="";
+}
+
+</script>
+
+</body>
+</html>
